@@ -20,6 +20,8 @@ def main():
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(LINE)
+    # Confirm the line fits the 199-char gate before the judge sees it.
+    assert 1 <= len(LINE) <= 199, f"line is {len(LINE)} chars"
     print(f"Wrote {len(LINE)} chars to {path}")
 
 if __name__ == "__main__":
